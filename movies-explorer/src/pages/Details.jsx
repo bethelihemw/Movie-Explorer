@@ -2,11 +2,13 @@ import { useEffect, useState } from "react";
 import { useParams,useNavigate  } from "react-router-dom";
 import { fetchMovieDetails } from "../services/api";
 import "./Details.css";
+import { useWatchlist } from "../context/WatchlistContext";
 
 function Details() {
   const { id } = useParams();
   const [movie, setMovie] = useState(null);
   const navigate = useNavigate();
+  const { addToWatchlist } = useWatchlist();
   useEffect(() => {
     const getMovie = async () => {
       const data = await fetchMovieDetails(id);
@@ -56,7 +58,14 @@ function Details() {
     <p><strong>Language: </strong> {movie.original_language}</p>
     <p><strong>Popularity: </strong> {Math.round(movie.popularity)}</p>
   </div>
+  <button
+  className="watch-btn"
+  onClick={() => addToWatchlist(movie)}
+>
+  ❤️ Add to Watchlist
+</button>
 </div>
+
     </div>
   </div>
 </div>
